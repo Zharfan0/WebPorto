@@ -1659,6 +1659,52 @@ const translations = {
     }
 };
 
+// ==================== HISTORY API UNTUK TOMBOL BACK HP ====================
+function pushModalHistory(modalName) {
+    // Cek agar tidak terjadi double push jika modal sudah aktif
+    if (history.state?.modal !== modalName) {
+        history.pushState({ modal: modalName }, '');
+    }
+}
+
+function hideImageModalUI() {
+    if (!modal) return;
+    modal.style.display = "none";
+    document.body.style.overflow = "auto";
+    resetTransform();
+}
+
+function    hideCvModalUI() {
+    const cvModal = document.getElementById('cvModal');
+    if (!cvModal) return;
+    cvModal.style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+// Fungsi tutup terpusat (dipanggil saat klik X, luar gambar, atau Escape)
+function closeActiveModal(modalName) {
+    if (modalName === 'imageModal') hideImageModalUI();
+    if (modalName === 'cvModal') hideCvModalUI();
+
+    // Jika state history saat ini masih milik modal tersebut, mundurkan 1 langkah
+    // agar user tidak perlu klik Back 2x setelah menutup modal via tombol X
+    if (history.state?.modal === modalName) {
+        history.back();
+    }
+}
+
+// Tangkap event tombol / gestur Back di HP
+window.addEventListener('popstate', () => {
+    if (modal && modal.style.display === 'block') {
+        hideImageModalUI();
+    }
+    const cvModal = document.getElementById('cvModal');
+    if (cvModal && cvModal.style.display === 'flex') {
+        hideCvModalUI();
+    }
+});
+
+
 // ==================== TYPING EFFECT ====================
 const words = ["Automation Test Engineer", "ISTQB Certified Tester", "QA Engineer", "Graduate of IT UMY"];
 let i = 0, j = 0, isDeleting = false;
@@ -1832,6 +1878,7 @@ window.openModal = function(imageSrc, caption) {
     modalImg.style.position = "absolute";
     modalImg.style.top = "50%";
     modalImg.style.left = "50%";
+    pushModalHistory('imageModal');
 };
 
 if (modalImg) {
@@ -1855,10 +1902,28 @@ document.getElementById('zoomInBtn')?.addEventListener('click', zoomIn);
 document.getElementById('zoomOutBtn')?.addEventListener('click', zoomOut);
 document.getElementById('zoomResetBtn')?.addEventListener('click', resetTransform);
 
-if (closeModal) closeModal.onclick = function() { modal.style.display = "none"; document.body.style.overflow = "auto"; resetTransform(); };
-if (modal) modal.onclick = function(e) { if (e.target === modal) { modal.style.display = "none"; document.body.style.overflow = "auto"; resetTransform(); } };
-document.addEventListener('keydown', function(e) { if (e.key === "Escape" && modal && modal.style.display === "block") { modal.style.display = "none"; document.body.style.overflow = "auto"; resetTransform(); } });
-
+if (closeModal) {
+    closeModal.onclick = function() {
+        closeActiveModal('imageModal');
+    };
+}
+if (modal) {
+    modal.onclick = function(e) {
+        if (e.target === modal) {
+            closeActiveModal('imageModal');
+        }
+    };
+}
+document.addEventListener('keydown', function(e) {
+    if (e.key === "Escape" && modal && modal.style.display === "block") {
+        closeActiveModal('imageModal');
+    }
+    const cvModal = document.getElementById('cvModal');
+    if (e.key === "Escape" && cvModal && cvModal.style.display === "flex") {
+        closeActiveModal('cvModal');
+    }
+});
+    
 // ==================== LANGUAGE SYSTEM (MENGGUNAKAN TRANSLATIONS OBJECT) ====================
 let currentLang = 'id';
 
@@ -1953,6 +2018,7 @@ function openImageSet(images, caption) {
     modal.style.display = 'block';
     document.body.style.overflow = 'hidden';
     resetTransform();
+    pushModalHistory('imageModal');
 }
 
 function nextImage() {
@@ -2096,11 +2162,16 @@ window.addEventListener('resize', function() {
 function openCvModal() {
     document.getElementById('cvModal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    pushModalHistory('cvModal');
 }
 function closeCvModal() {
-    document.getElementById('cvModal').style.display = 'none';
-    document.body.style.overflow = '';
+    closeActiveModal('cvModal');
 }
+
+document.getElementById('cvModal')?.addEventListener('click', function(e) {
+    if (e.target === this) closeActiveModal('cvModal');
+});
+
 // Tutup modal jika klik di luar konten
 document.getElementById('cvModal')?.addEventListener('click', function(e) {
     if (e.target === this) closeCvModal();
