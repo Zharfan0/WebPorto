@@ -263,7 +263,53 @@
         }
 
 
-        /* Featured card border emas & efek */
+    /* Kartu pengalaman yang bisa dibuka */
+    #experience .grid { align-items: start; }
+    .exp-card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .exp-card:hover { transform: translateY(-3px); }
+    .exp-highlight { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin: 4px 0; }
+    .exp-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease; }
+    .exp-card.open .exp-panel { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease 0.08s; }
+    .exp-panel-inner { overflow: hidden; min-height: 0; }
+    .exp-panel-inner > :first-child { margin-top: 12px; }
+    .exp-hint { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 14px; padding: 12px 0 0; background: none; border: none; border-top: 1px dashed var(--border); font: inherit; font-size: 0.75rem; font-style: italic; font-weight: 400; letter-spacing: 0.02em; color: var(--text-muted); opacity: 0.75; cursor: pointer; transition: opacity 0.2s; }
+    .exp-card:hover .exp-hint, .exp-hint:focus-visible { opacity: 1; }
+    .exp-hint:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .exp-hint i { font-size: 0.7rem; transition: transform 0.3s ease; }
+    .exp-card.open .exp-hint i { transform: rotate(180deg); }
+    .exp-hint .lbl-close { display: none; }
+    .exp-card.open .exp-hint .lbl-open { display: none; }
+    .exp-card.open .exp-hint .lbl-close { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .exp-card, .exp-panel, .exp-card.open .exp-panel, .exp-hint i { transition: none; } }
+
+    /* Lencana sertifikasi */
+    .cert-badges { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cert-badge { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s, background 0.2s; -webkit-tap-highlight-color: transparent; }
+    .cert-badge i { color: var(--accent); font-size: 1.15rem; }
+    .cert-badge .cb-name { display: block; font-weight: 700; font-size: 0.9rem; line-height: 1.25; }
+    .cert-badge .cb-meta { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
+    .cert-badge:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .cert-badge.active { border-color: var(--accent); background: var(--accent-glow); }
+    .cert-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cert-badge--minor { opacity: 0.8; }
+    .cert-hint { margin-top: 14px; text-align: center; font-size: 0.75rem; font-style: italic; color: var(--text-muted); opacity: 0.75; }
+    .cert-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease; }
+    .cert-panel.open { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease 0.08s; }
+    .cert-panel-inner { overflow: hidden; min-height: 0; padding: 0 3px 14px; }
+    .cert-detail { display: none; margin-top: 18px; padding: 20px 24px; border-radius: 16px; border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--card-bg); box-shadow: var(--shadow); }
+    .cert-detail.active { display: block; animation: certFade 0.3s ease; }
+    .cert-detail h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--text-primary); }
+    .cert-detail .cd-meta { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+    .cert-detail p { color: var(--text-secondary); }
+    @keyframes certFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    body.dark .cert-badge { color: #f1f5f9; }
+    body.dark .cert-badge i { color: #90cdf4; }
+    body.dark .cert-detail h3 { color: #f1f5f9; }
+    body.dark .cert-detail .cd-meta { color: #90cdf4; }
+    body.dark .cert-detail p { color: #cbd5e1; }
+    @media (prefers-reduced-motion: reduce) { .cert-panel, .cert-panel.open, .cert-badge, .cert-detail.active { transition: none; animation: none; } }
+
+/* Featured card border emas & efek */
         .card.featured {
             border: 1px solid #F5B041;
             box-shadow: 0 0 8px rgba(245, 176, 65, 0.3);
@@ -768,80 +814,108 @@ body.dark .card.coming-soon .coming-soon-overlay {
     <section id="experience">
         <div class="container">
             <h2 class="section-title" data-i18n="experience.title">Pengalaman Kerja</h2>
+            <noscript><style>.exp-panel{grid-template-rows:1fr!important;opacity:1!important}.exp-hint{display:none}</style></noscript>
             <div class="grid">
-                <div class="card">
+
+                <!-- Adidata -->
+                <div class="card exp-card">
                     <h3><i class="fa-brands fa-cash-app" style="color: var(--accent); margin-right: 10px;"></i> <span data-i18n="exp0.company">PT Adi Data Informatika | BNI Project</span></h3>
                     <div class="role" data-i18n="exp0.role">Automation Test Engineer</div>
-                    <div class="date" data-i18n="exp0.date">September 2026 - Maret 2027 | Onsite, Jakarta</div>
-                    <ul>
-                        <li data-i18n="exp0.l1"></li>
-                        <li data-i18n="exp0.l2"></li>
-                        <li data-i18n="exp0.l3"></li>
-                        <li data-i18n="exp0.l4"></li>
-                    </ul>
+                    <div class="date" data-i18n="exp0.date">September 2026 - Sekarang | Onsite, Jakarta</div>
+                    <p class="exp-highlight" data-i18n="exp0.hl">2.950+ test case terotomasi dalam 60 hari kerja · framework POM Katalon · 150+ skrip Maestro distabilkan</p>
+                    <div class="exp-panel" id="exp-panel-0" inert>
+                        <div class="exp-panel-inner">
+                            <ul>
+                                <li data-i18n="exp0.l1">Mengotomasi 560+ test case DEV dan 2.390+ test case UAT hingga berstatus Passed dalam 60 hari kerja untuk aplikasi mobile banking BNI Direct menggunakan Katalon Studio, Data-Driven Testing, dan helper class</li>
+                                <li data-i18n="exp0.l2">Membangun automation framework mobile berbasis Katalon Studio dengan pola Page Object Model (30+ page/widget class, 5 modul, 6 helper class), serta mengintegrasikan reporting otomatis ke TARS (internal REST API tool)</li>
+                                <li data-i18n="exp0.l3">Menstabilkan 150+ script Maestro/YAML agar validasi sistem sesuai hasil yang diharapkan dan alur pengujian sesuai desain Test Case</li>
+                                <li data-i18n="exp0.l4">Menemukan 6 defect valid selama UAT, termasuk kesalahan perhitungan nilai transaksi</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button type="button" class="exp-hint" aria-expanded="false" aria-controls="exp-panel-0"><span class="lbl-open" data-i18n="exp.more">Klik untuk melihat detail</span><span class="lbl-close" data-i18n="exp.less">Klik untuk menutup</span><i class="fas fa-chevron-down"></i></button>
                 </div>
-                <div class="card">
+
+                <!-- Rimba: Junior QA -->
+                <div class="card exp-card">
                     <h3><i class="fas fa-user-tie" style="color: var(--accent); margin-right: 10px;"></i> <span data-i18n="exp1.company">PT Rimba Ananta Vikasa Indonesia</span></h3>
                     <div class="role" data-i18n="exp1.role">Junior Quality Assurance</div>
                     <div class="date" data-i18n="exp1.date">Maret 2026 - Juni 2026 | Hybrid, Yogyakarta</div>
-                   <ul>
-                        <li data-i18n="exp1.l1">Membangun automation test script menggunakan Katalon Studio (Groovy) untuk 4 alur bisnis: OAuth token ke Accurate, Create Jobfile, Jobfile-Buying, dan Master Customer</li>
-                        <li data-i18n="exp1.l2">Menguji end-to-end modul Oaktree ERP lintas Operational, Marketing, Master, dan Reporting, termasuk memimpin regression testing modul Marketing selama migrasi UI baru</li>
-                        <li data-i18n="exp1.l3">Menguji fitur AI Oaktree (sAIns) untuk auto-generate Jobfile/Item dari unggahan invoice</li>
-                        <li data-i18n="exp1.l4">Menyelesaikan 100+ task pengujian di ClickUp dengan pendekatan Agile, analisis user story, acceptance criteria, kondisi true/false, dan edge cases</li>
-                        <li data-i18n="exp1.l5"></li>
-                    </ul>
-                    <div class="project-links">
-                        <a href="javascript:void(0)" onclick='openImageSet(
-                            ["./Asset/PWKT-Rimba-Lembar1-Censor.png",
-                            "./Asset/PWKT-Rimba-Lembar2-Censor.png"],
-                            "Dokumen PWKT - Junior QA PT. Rimba Ananta Vikasa"
-                        )' class="project-link">
-                            <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
-                        </a>
+                    <p class="exp-highlight" data-i18n="exp1.hl">Waktu regression 60 → 17 menit (−72%) · 22 tiket bug klien · 160+ tugas Agile</p>
+                    <div class="exp-panel" id="exp-panel-1" inert>
+                        <div class="exp-panel-inner">
+                            <ul>
+                                <li data-i18n="exp1.l1">Membangun automation test script menggunakan Katalon Studio (Groovy) untuk 4 alur bisnis: OAuth token ke Accurate, Create Jobfile, Jobfile-Buying, dan Master Customer</li>
+                                <li data-i18n="exp1.l2">Menguji end-to-end modul Oaktree ERP lintas Operational, Marketing, Master, dan Reporting, termasuk memimpin regression testing modul Marketing selama migrasi UI baru</li>
+                                <li data-i18n="exp1.l3">Menguji fitur AI Oaktree (sAIns) untuk auto-generate Jobfile/Item dari unggahan invoice</li>
+                                <li data-i18n="exp1.l4">Menyelesaikan 160+ task pengujian dengan pendekatan Agile (ClickUp) di environment dummy, staging, dan production, dengan analisis user story, acceptance criteria, dan edge case; menangani 22 bug ticket client dengan median waktu penyelesaian 4.5 hari</li>
+                                <li data-i18n="exp1.l5">Menginisiasi automation regression testing dengan Katalon Studio pada modul Oaktree ERP, memangkas waktu regression dari 60 menit menjadi 17 menit (~72%)</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="javascript:void(0)" onclick='openImageSet(
+                                    ["./Asset/PWKT-Rimba-Lembar1-Censor.png",
+                                    "./Asset/PWKT-Rimba-Lembar2-Censor.png"],
+                                    "Dokumen PWKT - Junior QA PT. Rimba Ananta Vikasa"
+                                )' class="project-link">
+                                    <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
+                                </a>
+                            </div>
+                        </div>
                     </div>
+                    <button type="button" class="exp-hint" aria-expanded="false" aria-controls="exp-panel-1"><span class="lbl-open" data-i18n="exp.more">Klik untuk melihat detail</span><span class="lbl-close" data-i18n="exp.less">Klik untuk menutup</span><i class="fas fa-chevron-down"></i></button>
                 </div>
-                <div class="card">
+
+                <!-- Rimba: Intern -->
+                <div class="card exp-card">
                     <h3><i class="fas fa-laptop-code" style="color: var(--accent); margin-right: 10px;"></i> <span data-i18n="exp2.company">PT Rimba Ananta Vikasa Indonesia</span></h3>
                     <div class="role" data-i18n="exp2.role">Quality Assurance Intern</div>
                     <div class="date" data-i18n="exp2.date">November 2025 - Februari 2026 | Remote</div>
-                    <ul>
-                        <li data-i18n="exp2.l1">Menggunakan Chrome DevTools dan HeidiSQL untuk debugging analisis request/response, error console, dan query database</li>
-                        <li data-i18n="exp2.l2">Melakukan security testing dasar (XSS & SQL injection) pada form input aplikasi</li>
-                        <li data-i18n="exp2.l3">Melakukan manual testing modul Marketing, Operational, dan Master</li>
-                    </ul>
-                    <div class="project-links">
-                        <a href="javascript:void(0)" onclick='openModal("./Asset/Sertif-MagangRimba.png", "Sertifikat Magang - Quality Assurance PT. Rimba Ananta Vikasa")'>
-                            <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
-                        </a>
+                    <p class="exp-highlight" data-i18n="exp2.hl">30+ defect modul Marketing dalam 8 iterasi · pengujian XSS & SQL injection · standar validasi input baru</p>
+                    <div class="exp-panel" id="exp-panel-2" inert>
+                        <div class="exp-panel-inner">
+                            <ul>
+                                <li data-i18n="exp2.l1">Menggunakan Chrome DevTools dan HeidiSQL untuk debugging analisis request/response, error console, dan query database</li>
+                                <li data-i18n="exp2.l2">Melakukan security testing dasar (XSS & SQL injection) pada form input aplikasi</li>
+                                <li data-i18n="exp2.l3">Melakukan manual testing end-to-end pada 40+ task Oaktree ERP (Marketing, Operational, Master) dan mencatat 30+ bug/defect di modul Marketing dalam 8 iterasi pengujian untuk memverifikasi kesesuaian UI dan data</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="javascript:void(0)" onclick='openModal("./Asset/Sertif-MagangRimba.png", "Sertifikat Magang - Quality Assurance PT. Rimba Ananta Vikasa")'>
+                                    <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
+                                </a>
+                            </div>
+                        </div>
                     </div>
+                    <button type="button" class="exp-hint" aria-expanded="false" aria-controls="exp-panel-2"><span class="lbl-open" data-i18n="exp.more">Klik untuk melihat detail</span><span class="lbl-close" data-i18n="exp.less">Klik untuk menutup</span><i class="fas fa-chevron-down"></i></button>
                 </div>
-                <div class="card">
+
+                <!-- Asisten Dosen -->
+                <div class="card exp-card">
                     <h3><i class="fas fa-chalkboard-user" style="color: var(--accent); margin-right: 10px;"></i> <span data-i18n="exp3.title">Asisten Dosen & Praktikum — Teknologi Informasi UMY</span></h3>
                     <div class="date" data-i18n="exp3.date">3 Mata Kuliah (2023–2026)</div>
-                    <ul>
-                        <li data-i18n="exp3.l1"><strong>Pengujian & Penjaminan Mutu PL (STQA)</strong> (2024/2025 & 2025/2026) — membimbing 40 mahasiswa dalam STLC, RTM, Automation Testing Katalon Studio, dan Jira</li>
-                        <li data-i18n="exp3.l2"><strong>Probabilitas Statistika (Probstat)</strong> (2025/2026) — mengampu kelas 100+ mahasiswa untuk proyek akhir artikel ilmiah</li>
-                        <li data-i18n="exp3.l3"><strong>Rekayasa Kebutuhan (RK)</strong> (2023/2024) — mendampingi 40 mahasiswa dengan Design Thinking & PACT Framework</li>
-                    </ul>
-                    <div style="margin-top: 16px;">
-                        <strong><i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> :</strong>
-                        <div class="project-links" style="margin-top: 8px;"> 
-                            <a  href="javascript:void(0)" onclick='openModal("./Asset/sertifAsdos-RK.png", "Sertifikat Asisten Dosen - Rekayasa Kebutuhan")'>
-                                <i class="fas fa-clipboard-list"></i> Rekayasa Kebutuhan (RK) →
-                            </a>
-                           <a  href="javascript:void(0)" onclick='openModal("./Asset/sertifAsdos-STQA.png", "Sertifikat Asisten Dosen - STQA")'>
-                                <i class="fas fa-bug"></i> Pengujian & Penjaminan Mutu (STQA) →
-                            </a>
-                            <!-- <a href="https://github.com/Zharfan0/probstat" target="_blank" class="project-link">
-                                <i class="fas fa-calculator"></i> Probabilitas Statistika (Probstat) →
-                            </a> -->
+                    <p class="exp-highlight" data-i18n="exp3.hl">3 mata kuliah · 40 hingga 100+ mahasiswa dibimbing</p>
+                    <div class="exp-panel" id="exp-panel-3" inert>
+                        <div class="exp-panel-inner">
+                            <ul>
+                                <li data-i18n="exp3.l1"><strong>Pengujian & Penjaminan Mutu PL (STQA)</strong> (2024/2025 & 2025/2026) — membimbing 40 mahasiswa dalam STLC, RTM, Automation Testing Katalon Studio, dan Jira</li>
+                                <li data-i18n="exp3.l2"><strong>Probabilitas Statistika (Probstat)</strong> (2025/2026) — mengampu kelas 100+ mahasiswa untuk proyek akhir artikel ilmiah</li>
+                                <li data-i18n="exp3.l3"><strong>Rekayasa Kebutuhan (RK)</strong> (2023/2024) — mendampingi 40 mahasiswa dengan Design Thinking & PACT Framework</li>
+                            </ul>
+                            <div style="margin-top: 16px;">
+                                <strong><i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> :</strong>
+                                <div class="project-links" style="margin-top: 8px;">
+                                    <a href="javascript:void(0)" onclick='openModal("./Asset/sertifAsdos-RK.png", "Sertifikat Asisten Dosen - Rekayasa Kebutuhan")'>
+                                        <i class="fas fa-clipboard-list"></i> Rekayasa Kebutuhan (RK) →
+                                    </a>
+                                    <a href="javascript:void(0)" onclick='openModal("./Asset/sertifAsdos-STQA.png", "Sertifikat Asisten Dosen - STQA")'>
+                                        <i class="fas fa-bug"></i> Pengujian & Penjaminan Mutu (STQA) →
+                                    </a>
+                                </div>
+                            </div>
                         </div>
-                        <!-- <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 8px;">
-                            *Berisi ringkasan materi, template pembelajaran, dan contoh proyek mahasiswa
-                        </p> -->
                     </div>
+                    <button type="button" class="exp-hint" aria-expanded="false" aria-controls="exp-panel-3"><span class="lbl-open" data-i18n="exp.more">Klik untuk melihat detail</span><span class="lbl-close" data-i18n="exp.less">Klik untuk menutup</span><i class="fas fa-chevron-down"></i></button>
                 </div>
+
             </div>
         </div>
     </section>
@@ -850,61 +924,89 @@ body.dark .card.coming-soon .coming-soon-overlay {
     <section id="certifications">
         <div class="container">
             <h2 class="section-title" data-i18n="cert.title">Sertifikasi</h2>
-            <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px,1fr));">
-                <div class="card">
-                    <i class="fas fa-award" style="font-size: 1.8rem;"></i>
-                    <h3 style="margin-top: 10px;" data-i18n="cert5.name">ISTQB Certified Tester Foundation Level (CTFL) v4.0</h3>
-                    <p data-i18n="cert5.desc">International Software Testing Qualifications Board (ISTQB) (2026)</p>
-                    <div class="project-links">
-                        <a href="javascript:void(0)" onclick='openModal("", "In Publication Progress")'>
-                            <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
-                        </a>
-                    </div>
-                </div>
-                 <div class="card">
+            <noscript><style>.cert-panel{grid-template-rows:1fr!important;opacity:1!important}.cert-detail{display:block!important}.cert-hint{display:none}</style></noscript>
 
-                    <i class="fa-solid fa-file-shield" style="font-size: 1.8rem;"></i>
-                    <h3 style="margin-top: 10px;" data-i18n="cert3.name">Cisco Certified Support Technician (CCST) – Cybersecurity</h3>
-                    <p data-i18n="cert3.desc">Score 744 – Cisco Networking Academy (2026)</p>
-                    <div class="project-links">
-                        <a href="javascript:void(0)" onclick='openImageSet(
-                            ["./Asset/sertifikat-Cisco-Certified-Support-Technician-Cybersecurity.png",
-                            "./Asset/sertifikat-Cisco-Hasil-Cybersecurity.png"],
-                            "CCST Cybersecurity Certificate & Score Report"
-                        )' class="project-link">
-                            <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
-                        </a>
-                    </div>
-                </div>
-                <div class="card">
-                    <i class="fas fa-file-code" style="font-size: 1.8rem;"></i>
-                    <h3 style="margin-top: 10px;" data-i18n="cert1.name">Badan Nasional Sertifikasi Profesi (BNSP)</h3>
-                    <p data-i18n="cert1.desc">Software Analysis and Requirement (2026)</p>
-                    <div class="project-links">
-                        <a href="javascript:void(0)" onclick='openModal("./Asset/Sertif-BNSP.png", "Sertifikat BNSP - Software Analysis and Requirement")'>
-                            <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
-                        </a>
-                    </div>
-                </div>
-                <div class="card">
-                    <i class="fas fa-shield-halved" style="font-size: 1.8rem;"></i>
-                    <h3 style="margin-top: 10px;" data-i18n="cert4.name"></h3>
-                    <p data-i18n="cert4.desc"></p>
-                    <div class="project-links">
-                        <a href="javascript:void(0)" onclick='openModal("./Asset/Sertifikat-TrainingIso.jpg", "Sertifikat Pelatihan - ISO/IEC 27001:2022 Information Security Management System (ISMS) Foundation")'>
-                            <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
-                        </a>
-                    </div>
-                </div>
-                <div class="card">
+            <div class="cert-badges">
+                <button type="button" class="cert-badge" data-target="cert-d1" aria-expanded="false" aria-controls="certPanel">
+                    <i class="fas fa-award"></i>
+                    <span><span class="cb-name">ISTQB CTFL v4.0</span><span class="cb-meta">2026</span></span>
+                </button>
+                <button type="button" class="cert-badge" data-target="cert-d2" aria-expanded="false" aria-controls="certPanel">
+                    <i class="fas fa-shield-halved"></i>
+                    <span><span class="cb-name">Cisco CCST Cybersecurity</span><span class="cb-meta">744 · 2026</span></span>
+                </button>
+                <button type="button" class="cert-badge" data-target="cert-d3" aria-expanded="false" aria-controls="certPanel">
+                    <i class="fas fa-file-shield"></i>
+                    <span><span class="cb-name">ISO/IEC 27001:2022</span><span class="cb-meta">ISMS · 2026</span></span>
+                </button>
+                <button type="button" class="cert-badge" data-target="cert-d4" aria-expanded="false" aria-controls="certPanel">
+                    <i class="fas fa-certificate"></i>
+                    <span><span class="cb-name">BNSP Certified</span><span class="cb-meta">Software Analysis · 2026</span></span>
+                </button>
+                <button type="button" class="cert-badge cert-badge--minor" data-target="cert-d5" aria-expanded="false" aria-controls="certPanel">
                     <i class="fas fa-language"></i>
-                    <h3 style="margin-top: 10px;" data-i18n="cert2.name">TOEIC Model Test</h3>
-                    <p data-i18n="cert2.desc">Score 531 – Higher Objectives of Professional Education (HOPE) (2025)</p>
-                    <div class="project-links">
-                        <a href="javascript:void(0)" onclick='openModal("./Asset/Sertif-TOEIC.png", "Sertifikat TOEFL/TOEIC - Diselenggarakan oleh HOPE")'>
-                            <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
-                        </a>
+                    <span><span class="cb-name">TOEIC Model Test</span><span class="cb-meta">531 · 2025</span></span>
+                </button>
+            </div>
+            <p class="cert-hint" data-i18n="cert.hint">Ketuk lencana untuk melihat detail</p>
+
+            <div class="cert-panel" id="certPanel" inert>
+                <div class="cert-panel-inner">
+
+                    <div class="cert-detail" id="cert-d1">
+                        <h3 data-i18n="cd1.name">ISTQB Certified Tester Foundation Level (CTFL) v4.0</h3>
+                        <div class="cd-meta" data-i18n="cd1.meta">International Software Testing Qualifications Board (ISTQB) · 2026</div>
+                        <p data-i18n="cd1.desc">Standar internasional untuk dasar-dasar pengujian perangkat lunak: proses pengujian, teknik desain test case, dan pengelolaan defect.</p>
                     </div>
+
+                    <div class="cert-detail" id="cert-d2">
+                        <h3 data-i18n="cd2.name">Cisco Certified Support Technician (CCST) – Cybersecurity</h3>
+                        <div class="cd-meta" data-i18n="cd2.meta">Skor 744 · Cisco Networking Academy · 2026</div>
+                        <p data-i18n="cd2.desc">Mencakup prinsip keamanan dasar, keamanan jaringan dan endpoint, penilaian kerentanan dan risiko, serta penanganan insiden.</p>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" onclick='openImageSet(
+                                ["./Asset/sertifikat-Cisco-Certified-Support-Technician-Cybersecurity.png",
+                                "./Asset/sertifikat-Cisco-Hasil-Cybersecurity.png"],
+                                "CCST Cybersecurity Certificate & Score Report"
+                            )' class="project-link">
+                                <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="cert-detail" id="cert-d3">
+                        <h3 data-i18n="cd3.name">ISO/IEC 27001:2022 Information Security Management System (ISMS) Training</h3>
+                        <div class="cd-meta" data-i18n="cd3.meta">PT Mitra Berdaya Optima · 2026</div>
+                        <p data-i18n="cd3.desc">Pelatihan kerangka sistem manajemen keamanan informasi (ISMS), yaitu dasar kontrol keamanan yang juga menjadi acuan dalam IT assurance dan audit.</p>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" onclick='openModal("./Asset/Sertifikat-TrainingIso.jpg", "Sertifikat Pelatihan - ISO/IEC 27001:2022 Information Security Management System (ISMS) Foundation")' class="project-link">
+                                <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="cert-detail" id="cert-d4">
+                        <h3 data-i18n="cd4.name">Badan Nasional Sertifikasi Profesi (BNSP) – Software Analysis and Requirement</h3>
+                        <div class="cd-meta" data-i18n="cd4.meta">Badan Nasional Sertifikasi Profesi · 2026</div>
+                        <p data-i18n="cd4.desc">Sertifikasi kompetensi nasional untuk analisis dan penyusunan kebutuhan perangkat lunak.</p>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" onclick='openModal("./Asset/Sertif-BNSP.png", "Sertifikat BNSP - Software Analysis and Requirement")' class="project-link">
+                                <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="cert-detail" id="cert-d5">
+                        <h3 data-i18n="cd5.name">TOEIC Model Test</h3>
+                        <div class="cd-meta" data-i18n="cd5.meta">Skor 531 · Higher Objectives of Professional Education (HOPE) · 2025</div>
+                        <p data-i18n="cd5.desc">Tes model TOEIC untuk mengukur kemampuan bahasa Inggris profesional.</p>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" onclick='openModal("./Asset/Sertif-TOEIC.png", "Sertifikat TOEFL/TOEIC - Diselenggarakan oleh HOPE")' class="project-link">
+                                <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
+                            </a>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -962,7 +1064,7 @@ body.dark .card.coming-soon .coming-soon-overlay {
                         <span class="skill-tag">Bootstrap</span>
                         <span class="skill-tag">Node.js / Express</span>
                         <span class="skill-tag">Mammoth.js</span>
-                        <span class="skill-tag">JSZip</span>$2
+                        <span class="skill-tag">JSZip</span>
                     </div>
                     <div class="project-links">
                         <a href="https://github.com/Zharfan0/WEBAPP-OTOPRINT" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub Repository →</a>
@@ -1264,6 +1366,12 @@ const translations = {
         'edu.maDesc': 'Jurusan IPA',
         // Experience
         'experience.title': 'Pengalaman Kerja',
+        'exp.more': 'Klik untuk melihat detail',
+        'exp.less': 'Klik untuk menutup',
+        'exp0.hl': '2.950+ test case terotomasi dalam 60 hari kerja · framework POM Katalon · 150+ skrip Maestro distabilkan',
+        'exp1.hl': 'Waktu regression 60 → 17 menit (−72%) · 22 tiket bug klien · 160+ tugas Agile',
+        'exp2.hl': '30+ defect modul Marketing dalam 8 iterasi · pengujian XSS & SQL injection · standar validasi input baru',
+        'exp3.hl': '3 mata kuliah · 40 hingga 100+ mahasiswa dibimbing',
         'exp0.company': 'PT Adi Data Informatika | BNI Project',
         'exp0.role': 'Automation Test Engineer',
         'exp0.date': 'September 2026 - Maret 2027 | Onsite, Jakarta',
@@ -1337,6 +1445,22 @@ const translations = {
         'proj8.desc': 'Sistem vending machine dokumen akademik dengan verifikasi QR Code.',
         // Certifications
         'cert.title': 'Sertifikasi',
+        'cert.hint': 'Ketuk lencana untuk melihat detail',
+        'cd1.name': 'ISTQB Certified Tester Foundation Level (CTFL) v4.0',
+        'cd1.meta': 'International Software Testing Qualifications Board (ISTQB) · 2026',
+        'cd1.desc': 'Standar internasional untuk dasar-dasar pengujian perangkat lunak: proses pengujian, teknik desain test case, dan pengelolaan defect.',
+        'cd2.name': 'Cisco Certified Support Technician (CCST) – Cybersecurity',
+        'cd2.meta': 'Skor 744 · Cisco Networking Academy · 2026',
+        'cd2.desc': 'Mencakup prinsip keamanan dasar, keamanan jaringan dan endpoint, penilaian kerentanan dan risiko, serta penanganan insiden.',
+        'cd3.name': 'ISO/IEC 27001:2022 Information Security Management System (ISMS) Training',
+        'cd3.meta': 'PT Mitra Berdaya Optima · 2026',
+        'cd3.desc': 'Pelatihan kerangka sistem manajemen keamanan informasi (ISMS), yaitu dasar kontrol keamanan yang juga menjadi acuan dalam IT assurance dan audit.',
+        'cd4.name': 'Badan Nasional Sertifikasi Profesi (BNSP) – Software Analysis and Requirement',
+        'cd4.meta': 'Badan Nasional Sertifikasi Profesi · 2026',
+        'cd4.desc': 'Sertifikasi kompetensi nasional untuk analisis dan penyusunan kebutuhan perangkat lunak.',
+        'cd5.name': 'TOEIC Model Test',
+        'cd5.meta': 'Skor 531 · Higher Objectives of Professional Education (HOPE) · 2025',
+        'cd5.desc': 'Tes model TOEIC untuk mengukur kemampuan bahasa Inggris profesional.',
         'cert1.name': 'Badan Nasional Sertifikasi Profesi (BNSP)',
         'cert1.desc': 'Software Analysis and Requirement (2026)',
         'cert2.name': 'TOEIC Model Test',
@@ -1414,6 +1538,8 @@ const translations = {
         'edu.maDesc': 'Natural Science Major',
         // Experience
         'experience.title': 'Work Experience',
+        'exp.more': 'Show details',
+        'exp.more': 'Click to view details',
         'exp0.company': 'PT Adi Data Informatika | BNI Project',
         'exp0.role': 'Automation Test Engineer',
         'exp0.date': 'Sep 2026 - Mar 2027 | Onsite, Jakarta',
@@ -1486,6 +1612,22 @@ const translations = {
         'proj8.desc': 'Self-service document printing system with QR code verification.',
         // Certifications
         'cert.title': 'Certifications',
+        'cert.hint': 'Tap a badge to view details',
+        'cd1.name': 'ISTQB Certified Tester Foundation Level (CTFL) v4.0',
+        'cd1.meta': 'International Software Testing Qualifications Board (ISTQB) · 2026',
+        'cd1.desc': 'International standard for software testing fundamentals: the testing process, test design techniques, and defect management.',
+        'cd2.name': 'Cisco Certified Support Technician (CCST) – Cybersecurity',
+        'cd2.meta': 'Score 744 · Cisco Networking Academy · 2026',
+        'cd2.desc': 'Covers core security principles, network and endpoint security, vulnerability and risk assessment, and incident handling.',
+        'cd3.name': 'ISO/IEC 27001:2022 Information Security Management System (ISMS) Training',
+        'cd3.meta': 'PT Mitra Berdaya Optima · 2026',
+        'cd3.desc': 'Training on the information security management system (ISMS) framework, the control baseline that also underpins IT assurance and audit work.',
+        'cd4.name': 'BNSP Certification – Software Analysis and Requirement',
+        'cd4.meta': 'National Professional Certification Authority (BNSP) · 2026',
+        'cd4.desc': 'National competency certification for software analysis and requirements.',
+        'cd5.name': 'TOEIC Model Test',
+        'cd5.meta': 'Score 531 · Higher Objectives of Professional Education (HOPE) · 2025',
+        'cd5.desc': 'TOEIC model test measuring professional English proficiency.',
         'cert1.name': 'BNSP Certification',
         'cert1.desc': 'Software Analysis and Requirement (2026)',
         'cert2.name': 'TOEIC Model Test',
@@ -1856,6 +1998,49 @@ if (savedLang && (savedLang === 'id' || savedLang === 'en')) {
 } else {
     applyLanguage((navigator.language || '').toLowerCase().startsWith('id') ? 'id' : 'en');
 }
+
+// ==================== KARTU PENGALAMAN (EXPAND) ====================
+document.querySelectorAll('.exp-card').forEach(card => {
+    const btn = card.querySelector('.exp-hint');
+    const panel = card.querySelector('.exp-panel');
+    card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        if (window.getSelection && window.getSelection().toString()) return;
+        const open = card.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open);
+        panel.inert = !open;
+    });
+});
+
+// ==================== LENCANA SERTIFIKASI ====================
+(function () {
+    const panel = document.getElementById('certPanel');
+    if (!panel) return;
+    const badges = Array.from(document.querySelectorAll('.cert-badge'));
+    const details = Array.from(document.querySelectorAll('.cert-detail'));
+    let current = null;
+    function closePanel() {
+        current = null;
+        badges.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false'); });
+        panel.classList.remove('open');
+        panel.inert = true;
+    }
+    badges.forEach(badge => {
+        badge.addEventListener('click', () => {
+            const id = badge.dataset.target;
+            if (current === id) { closePanel(); return; }
+            current = id;
+            badges.forEach(b => {
+                const on = b === badge;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-expanded', on ? 'true' : 'false');
+            });
+            details.forEach(d => d.classList.toggle('active', d.id === id));
+            panel.classList.add('open');
+            panel.inert = false;
+        });
+    });
+})();
 
 // ==================== HAMBURGER MENU ====================
 const hamburger = document.getElementById('hamburgerBtn');
