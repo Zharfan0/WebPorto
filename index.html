@@ -482,21 +482,41 @@
             .nav-container {
                 flex-direction: row;
                 justify-content: space-between;
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
+                gap: 8px;
                 position: relative;
             }
             
             .hamburger {
                 display: block;
                 order: 1;
+                padding: 8px 10px;
             }
             
             .nav-controls {
                 order: 2;
+                flex-shrink: 0;
+                gap: 6px;
+                margin-top: 0;
             }
             
             .logo {
                 order: 0;
+                font-size: 1.3rem;
+                white-space: nowrap;
+            }
+
+            .lang-switch {
+                gap: 2px;
+                padding: 3px;
+            }
+
+            .lang-switch-btn {
+                padding: 6px 8px;
+            }
+
+            .dark-toggle {
+                padding: 8px;
             }
             
             .nav-links {
