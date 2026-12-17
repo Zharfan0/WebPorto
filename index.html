@@ -931,6 +931,12 @@
                     <button type="button" class="exp-hint" aria-expanded="false" aria-controls="proj-panel-2"><span class="lbl-open" data-i18n="exp.more">Klik untuk melihat detail</span><span class="lbl-close" data-i18n="exp.less">Klik untuk menutup</span><i class="fas fa-chevron-down"></i></button>
                 </div>
                 <div class="card exp-card project-card">
+                    <figure class="proj-shot">
+                        <a href="javascript:void(0)" onclick='openModal("./Asset/proj-otoprint.webp", translations[currentLang]["proj8.shot"])' aria-label="Perbesar tangkapan layar laporan eksekusi">
+                            <img src="./Asset/proj-otoprint.webp" alt="Tangkapan layar otoprint" loading="lazy" decoding="async" width="1280" height="720" onerror="this.closest('figure').remove()">
+                        </a>
+                        <figcaption data-i18n="proj8.shot">Tangkapan layar Otoprint (vending machine for UMY academic documents)</figcaption>
+                    </figure>
                     <h3><i class="fas fa-print"></i> <span data-i18n="proj8.title">OtoPrint – Vending Machine Dokumen Akademik UMY</span></h3>
                     <div class="skills-wrapper">
                         <span class="skill-tag">HTML/CSS</span>
@@ -1483,6 +1489,7 @@ const translations = {
         'org4.hl': 'Mengawal program PPKO Ormawa berdana hibah · 2 dokumen luaran',
         'proj1.shot': 'Tampilan aplikasi web myHeartD',
         'proj2.shot': 'Laporan eksekusi Katalon Studio (data disamarkan)',
+        'proj8.shot': 'Tangkapan layar Otoprint (vending machine dokumen akademik UMY)',
         'proj1.title': 'myHeartD – Deteksi Dini Penyakit Jantung Koroner Berbasis AI',
         'proj1.summary': 'Recall CHD 58,9% · 49.205 uji',
         'proj1.problem': 'Data BRFSS 2022 (246.022 data) sangat tidak seimbang (prevalensi CHD 6,08%), sehingga baseline Random Forest hanya mencapai recall ~1% pada kelas CHD.',
@@ -1719,6 +1726,7 @@ const translations = {
         'org4.hl': 'Oversaw a grant-funded PPKO Ormawa program · 2 output documents',
         'proj1.shot': 'myHeartD web application interface',
         'proj2.shot': 'Katalon Studio execution report (data redacted)',
+        'proj8.shot': 'Otoprint web application interface (vending machine for UMY academic documents)',
         'proj1.title': 'myHeartD – AI-Powered Coronary Heart Disease Detection',
         'proj1.summary': 'CHD recall 58.9% · 49,205 test',
         'proj1.problem': 'The BRFSS 2022 data (246,022 records) is highly imbalanced (6.08% CHD prevalence), so the Random Forest baseline reached only ~1% recall for the CHD class.',
