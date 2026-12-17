@@ -160,8 +160,8 @@
         .card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-xl); }
         .card h3 { font-size: 1.35rem; margin-bottom: 12px; color: var(--text-primary); }
         .card .date, .card .role { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
-        .card ul { margin-left: 18px; color: var(--text-secondary); }
-        .card li { margin-bottom: 8px; }
+        .card ul, .org-card ul { margin-left: 18px; color: var(--text-secondary); }
+        .card li, .org-card li { margin-bottom: 8px; }
         .skill-tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); padding: 6px 14px; border-radius: 40px; font-size: 0.75rem; font-weight: 500; margin: 6px 6px 0 0; transition: all 0.2s ease; cursor: default; }
         .skill-tag:hover { transform: translateY(-2px); background: var(--accent) !important; color: #ffffff !important; }
         .skill-tag:hover i { color: #ffffff !important; }
@@ -904,10 +904,10 @@ body.dark .card.coming-soon .coming-soon-overlay {
                                 <strong><i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> :</strong>
                                 <div class="project-links" style="margin-top: 8px;">
                                     <a href="javascript:void(0)" onclick='openModal("./Asset/sertifAsdos-RK.png", "Sertifikat Asisten Dosen - Rekayasa Kebutuhan")'>
-                                        <i class="fas fa-clipboard-list"></i> Rekayasa Kebutuhan (RK) →
+                                        <i class="fas fa-clipboard-list"></i> <span data-i18n="exp3.certRK">Rekayasa Kebutuhan (RK)</span> →
                                     </a>
                                     <a href="javascript:void(0)" onclick='openModal("./Asset/sertifAsdos-STQA.png", "Sertifikat Asisten Dosen - STQA")'>
-                                        <i class="fas fa-bug"></i> Pengujian & Penjaminan Mutu (STQA) →
+                                        <i class="fas fa-bug"></i> <span data-i18n="exp3.certSTQA">Pengujian & Penjaminan Mutu (STQA)</span> →
                                     </a>
                                 </div>
                             </div>
@@ -1020,8 +1020,22 @@ body.dark .card.coming-soon .coming-soon-overlay {
                 <div class="card featured">
                     <div class="featured-badge"><i class="fas fa-star"></i> Featured</div>
                     <h3><i class="fas fa-heartbeat"></i> <span data-i18n="proj1.title">myHeartD – Deteksi Dini Penyakit Jantung Koroner Berbasis AI</span></h3>
-                    <div class="date" data-i18n="proj1.date">HAKI No. 000947021 (2025) dan No. 001378477 (2026) | Hibah Penelitian AI</div> 
-                    <p data-i18n="proj1.desc">Next.js, TypeScript, FastAPI, Python, TensorFlow, PostgreSQL. Aplikasi web full stack dengan model CNN-LSTM 3 konfigurasi fitur dari dataset BRFSS CDC. Terdaftar di Direktorat Inovasi dan Hilirisasi UMY.</p>
+                    <div class="date" data-i18n="proj1.date">HAKI No. 000947021 (2025) dan No. 001378477 (2026) | Hibah Penelitian AI</div>
+                    <ul>
+                        <li data-i18n="proj1.l1">Mengembangkan aplikasi web full-stack deteksi dini penyakit jantung koroner menggunakan model CNN-LSTM dan dataset BRFSS 2022 (246.022 data; prevalensi CHD 6,08%).</li>
+                        <li data-i18n="proj1.l2">Mencapai recall CHD 58,9% pada 49.205 data uji, dibandingkan sekitar 1% pada baseline Random Forest tanpa penanganan imbalance.</li>
+                        <li data-i18n="proj1.l3">Class Weighting mengungguli SMOTE sebesar 12,4 poin. Seleksi fitur Mutual Information mengurangi fitur dari 37 menjadi 15 (−59%), menghasilkan recall lebih tinggi di kelima seed (McNemar p&lt;0,001), dan menurunkan variabilitas (CV 1,8% vs. 17,5%).</li>
+                        <li data-i18n="proj1.l4">Terdaftar di Direktorat Inovasi dan Hilirisasi UMY.</li>
+                    </ul>
+                    <div class="skills-wrapper">
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">CNN-LSTM</span>
+                    </div>
                     <div class="project-links">
                         <a href="https://chd-main.vercel.app" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo →</a>
                         <a href="javascript:void(0)" onclick='openImageSet(
@@ -1037,12 +1051,19 @@ body.dark .card.coming-soon .coming-soon-overlay {
                     <div class="featured-badge"><i class="fas fa-star"></i> Featured</div>
                     <h3><i class="fas fa-vial"></i> <span data-i18n="proj2.title">Automation Testing – Oaktree ERP (Katalon Studio)</span></h3>
                     <div class="date" data-i18n="proj2.date">2026 | Personal Project</div>
-                    <p data-i18n="proj2.desc">Membangun 4 automated test case ERP: integrasi OAuth token Accurate Online dan 3 alur bisnis (Create Jobfile, Buying, Customer). Mengembangkan 3 custom keyword reusable dan Data-Driven Testing berbasis Excel.</p>
-                    <div class="skills-wrapper" style="margin-top: 12px;">
+                    <ul>
+                        <li data-i18n="proj2.l1">Membangun 4 alur pengujian end-to-end: OAuth token/session Accurate, Create Jobfile, Create Buying, dan Create Customer.</li>
+                        <li data-i18n="proj2.l2">Membuat suite Create Buying berbasis data dengan penanganan kondisional untuk PPN, Document Code, dan Tax Type.</li>
+                        <li data-i18n="proj2.l3">Menerapkan pemulihan otomatis saat token Accurate kedaluwarsa di tengah pengujian, serta arsitektur modular dengan 3 custom keyword yang dapat digunakan ulang.</li>
+                        <li data-i18n="proj2.l4">Menangani kendala Select2, SweetAlert, AJAX loader, dan fixed top bar menggunakan Selenium native dan eksekusi JavaScript.</li>
+                    </ul>
+                    <div class="skills-wrapper">
                         <span class="skill-tag">Katalon Studio</span>
                         <span class="skill-tag">Groovy Script</span>
                         <span class="skill-tag">Data-Driven Testing</span>
                         <span class="skill-tag">Custom Keywords</span>
+                        <span class="skill-tag">Selenium</span>
+                        <span class="skill-tag">JavaScript</span>
                     </div>
                     <div class="project-links">
                         <a href="https://github.com/Zharfan0/Oak-Test-Automation" target="_blank" class="project-link">
@@ -1185,7 +1206,11 @@ body.dark .card.coming-soon .coming-soon-overlay {
                 <div class="org-card">
                     <h3><i class="fas fa-gavel"></i> <span data-i18n="org1.title">Gubernur BEM KMFT UMY</span></h3>
                     <div class="date" data-i18n="org1.date">Periode 2024/2025</div>
-                    <p data-i18n="org1.desc">Memimpin BEM Keluarga Mahasiswa Fakultas Teknik, mencetuskan channel informasi se-Fakultas, menyelenggarakan pelatihan PKM.</p>
+                    <ul>
+                        <li data-i18n="org1.l1">Memimpin 45 anggota BEM di 2 biro dan 6 departemen; 34 dari 38 program kerja terlaksana (89,5%).</li>
+                        <li data-i18n="org1.l2">Meraih hibah YSI Rp10 juta+ (1 dari 8 penerima dari 20+ pendaftar), memungkinkan konversi SKS KKN bagi 15 anggota panitia.</li>
+                        <li data-i18n="org1.l3">Mencetuskan kanal informasi tingkat fakultas dan menyelenggarakan pelatihan PKM.</li>
+                    </ul>
                     <div class="project-links">
                         <a href="javascript:void(0)" onclick='openModal("./Asset/Sertif-BEM.png", "Sertifikat Gubernur Badan Eksekutif Mahasiswa Fakultas Teknik")'>
                             <i class="fas fa-certificate"></i> <span data-i18n="cert.view">Lihat Sertifikat</span> →
@@ -1203,7 +1228,10 @@ body.dark .card.coming-soon .coming-soon-overlay {
                 <div class="org-card">
                     <h3><i class="fas fa-users"></i> <span data-i18n="org2.title">Ketua Masa Ta'aruf Prodi TI</span></h3>
                     <div class="date" data-i18n="org2.date">2023</div>
-                    <p data-i18n="org2.desc">Memimpin kepanitiaan penerimaan mahasiswa baru angkatan 2023 dengan 200+ peserta.</p>
+                    <ul>
+                        <li data-i18n="org2.l1">Memimpin 50+ panitia dalam merancang dan menyelenggarakan masa ta'aruf untuk 200+ mahasiswa baru angkatan 2023.</li>
+                        <li data-i18n="org2.l2">Mengelola rundown, koordinasi lintas divisi, dan pengambilan keputusan teknis di lokasi.</li>
+                    </ul>
                     <div class="project-links">
                         <a href="javascript:void(0)" onclick='openModal("./Galeri/foto_mataf.webp", "Orientasi Mahasiswa Baru Prodi TI 2023")'>
                             <i class="fa-solid fa-camera"></i> <span data-i18n="photo.view">Galeri</span> →
@@ -1372,6 +1400,8 @@ const translations = {
         'exp1.hl': 'Waktu regression 60 → 17 menit (−72%) · 22 tiket bug klien · 160+ tugas Agile',
         'exp2.hl': '30+ defect modul Marketing dalam 8 iterasi · pengujian XSS & SQL injection · standar validasi input baru',
         'exp3.hl': '3 mata kuliah · 40 hingga 100+ mahasiswa dibimbing',
+        'exp3.certRK': 'Rekayasa Kebutuhan (RK)',
+        'exp3.certSTQA': 'Pengujian & Penjaminan Mutu (STQA)',
         'exp0.company': 'PT Adi Data Informatika | BNI Project',
         'exp0.role': 'Automation Test Engineer',
         'exp0.date': 'September 2026 - Maret 2027 | Onsite, Jakarta',
@@ -1400,10 +1430,13 @@ const translations = {
         'organization.title': 'Organisasi & Kepanitiaan',
         'org1.title': 'Gubernur BEM KMFT UMY',
         'org1.date': 'Periode 2024/2025',
-        'org1.desc': 'Memimpin 45 anggota BEM di 2 biro dan 6 departemen dengan 34 dari 38 program kerja terlaksana (89.5%). Mendapatkan hibah YSI Rp10 juta+ (1 dari 8 penerima dari 20+ pendaftar) yang memungkinkan konversi SKS KKN untuk 15 panitia. Juga mencetuskan channel informasi se-Fakultas dan menyelenggarakan pelatihan PKM.',
+        'org1.l1': 'Memimpin 45 anggota BEM di 2 biro dan 6 departemen; 34 dari 38 program kerja terlaksana (89,5%).',
+        'org1.l2': 'Meraih hibah YSI Rp10 juta+ (1 dari 8 penerima dari 20+ pendaftar), memungkinkan konversi SKS KKN bagi 15 anggota panitia.',
+        'org1.l3': 'Mencetuskan kanal informasi tingkat fakultas dan menyelenggarakan pelatihan PKM.',
         'org2.title': 'Ketua Masa Ta\'aruf Prodi TI',
         'org2.date': '2023',
-        'org2.desc': 'Memimpin 50+ panitia dalam merancang dan melaksanakan orientasi untuk 200+ mahasiswa baru angkatan 2023, mencakup run-of-show, koordinasi lintas divisi, dan pengambilan keputusan teknis di lokasi.',
+        'org2.l1': 'Memimpin 50+ panitia dalam merancang dan menyelenggarakan masa ta\'aruf untuk 200+ mahasiswa baru angkatan 2023.',
+        'org2.l2': 'Mengelola rundown, koordinasi lintas divisi, dan pengambilan keputusan teknis di lokasi.',
         'org3.title': 'Anggota Bidang Pengkajian IPM Bantul',
         'org3.date': '2023/2025',
         'org3.desc': 'Koordinasi ke Pimpinan Cabang se-Bantul, menjadi pemateri pelatihan keilmuan.',
@@ -1421,10 +1454,16 @@ const translations = {
         'projects.title': 'Proyek & Penghargaan',
         'proj1.title': 'myHeartD – Deteksi Dini Penyakit Jantung Koroner Berbasis AI',
         'proj1.date': 'HAKI No. 000947021 (2025) dan No. 001378477 (2026) | Hibah Penelitian AI',
-        'proj1.desc': 'Next.js, TypeScript, Python, FastAPI, TensorFlow, PostgreSQL. Model CNN-LSTM pada dataset BRFSS 2022 (246,022 data, prevalensi CHD 6.08%) dengan recall CHD 58.9% pada 49,205 data uji, dibanding ~1% pada baseline Random Forest tanpa penanganan imbalance; Class Weighting mengungguli SMOTE sebesar 12.4 poin. Seleksi fitur Mutual Information (37 → 15 fitur, −59%) menghasilkan recall lebih tinggi di 5 seed (McNemar p<0.001) dengan variabilitas jauh lebih rendah (CV 1.8% vs 17.5%). Terdaftar di Direktorat Inovasi dan Hilirisasi UMY.',
+        'proj1.l1': 'Mengembangkan aplikasi web full-stack deteksi dini penyakit jantung koroner menggunakan model CNN-LSTM dan dataset BRFSS 2022 (246.022 data; prevalensi CHD 6,08%).',
+        'proj1.l2': 'Mencapai recall CHD 58,9% pada 49.205 data uji, dibandingkan sekitar 1% pada baseline Random Forest tanpa penanganan imbalance.',
+        'proj1.l3': 'Class Weighting mengungguli SMOTE sebesar 12,4 poin. Seleksi fitur Mutual Information mengurangi fitur dari 37 menjadi 15 (−59%), menghasilkan recall lebih tinggi di kelima seed (McNemar p&lt;0,001), dan menurunkan variabilitas (CV 1,8% vs. 17,5%).',
+        'proj1.l4': 'Terdaftar di Direktorat Inovasi dan Hilirisasi UMY.',
         'proj2.title': 'Automation Testing – Oaktree ERP (Katalon Studio)',
         'proj2.date': '2026 | Personal Project',
-        'proj2.desc': 'Membangun 4 alur end-to-end (OAuth token/session Accurate, Create Jobfile, Create Buying, Create Customer) dan suite Data-Driven Create Buying dengan penanganan kondisional PPN, Document Code, dan Tax Type. Mengimplementasikan auto-recovery saat token Accurate kedaluwarsa di tengah run, arsitektur modular dengan 3 custom keyword reusable (OaktreeLogin, Select2Input, SweetAlert), serta mengatasi kendala Select2, SweetAlert, AJAX loader, dan fixed-top-bar dengan Selenium native dan JavaScript execution.',
+        'proj2.l1': 'Membangun 4 alur pengujian end-to-end: OAuth token/session Accurate, Create Jobfile, Create Buying, dan Create Customer.',
+        'proj2.l2': 'Membuat suite Create Buying berbasis data dengan penanganan kondisional untuk PPN, Document Code, dan Tax Type.',
+        'proj2.l3': 'Menerapkan pemulihan otomatis saat token Accurate kedaluwarsa di tengah pengujian, serta arsitektur modular dengan 3 custom keyword yang dapat digunakan ulang (OaktreeLogin, Select2Input, SweetAlert).',
+        'proj2.l4': 'Menangani kendala Select2, SweetAlert, AJAX loader, dan fixed top bar menggunakan Selenium native dan eksekusi JavaScript.',
         'proj3.title': 'Cybersecurity Portfolio',
         'proj3.date': '2026 | Self-Learning',
         'proj3.desc': 'Cisco Certified Support Technician (CCST) Cybersecurity.',
@@ -1538,8 +1577,14 @@ const translations = {
         'edu.maDesc': 'Natural Science Major',
         // Experience
         'experience.title': 'Work Experience',
-        'exp.more': 'Show details',
         'exp.more': 'Click to view details',
+        'exp.less': 'Click to close',
+        'exp0.hl': '2,950+ test cases automated in 60 working days · Katalon POM framework · 150+ Maestro scripts stabilized',
+        'exp1.hl': 'Regression time 60 → 17 minutes (−72%) · 22 client bug tickets · 160+ Agile tasks',
+        'exp2.hl': '30+ Marketing module defects across 8 iterations · XSS & SQL injection testing · new input validation standards',
+        'exp3.hl': '3 courses · guided 40 to 100+ students',
+        'exp3.certRK': 'Requirements Engineering (RK)',
+        'exp3.certSTQA': 'Software Testing & Quality Assurance (STQA)',
         'exp0.company': 'PT Adi Data Informatika | BNI Project',
         'exp0.role': 'Automation Test Engineer',
         'exp0.date': 'Sep 2026 - Mar 2027 | Onsite, Jakarta',
@@ -1568,10 +1613,13 @@ const translations = {
         'organization.title': 'Organizations',
         'org1.title': 'Governor - BEM KMFT UMY',
         'org1.date': '2024/2025',
-        'org1.desc': 'Led 45 board members across 2 bureaus and 6 departments, completing 34 of 38 work programs (89.5%). Secured an IDR 10M+ YSI grant (1 of 8 recipients from 20+ applicants), enabling KKN credit conversion for 15 committee members. Also launched a faculty-wide information channel and organized PKM training.',
+        'org1.l1': 'Led 45 BEM members across 2 bureaus and 6 departments; completed 34 of 38 work programs (89.5%).',
+        'org1.l2': 'Secured an IDR 10M+ YSI grant (1 of 8 recipients from 20+ applicants), enabling KKN credit conversion for 15 committee members.',
+        'org1.l3': 'Launched a faculty-wide information channel and organized PKM training.',
         'org2.title': 'Head of Orientation Committee - IT Program',
         'org2.date': '2023',
-        'org2.desc': 'Led 50+ committee members in designing and delivering an orientation program for 200+ new students, covering run-of-show planning, cross-division coordination, and on-site technical decision-making.',
+        'org2.l1': 'Led 50+ committee members in designing and delivering an orientation program for 200+ incoming students in the 2023 cohort.',
+        'org2.l2': 'Managed rundown planning, cross-division coordination, and on-site technical decision-making.',
         'org3.title': 'Member - Knowledge Division IPM Bantul',
         'org3.date': '2023/2025',
         'org3.desc': 'Coordinated with branch IPM chapters across Bantul.',
@@ -1587,11 +1635,17 @@ const translations = {
         // Projects
         'projects.title': 'Projects & Awards',
         'proj1.title': 'myHeartD – AI-Powered Coronary Heart Disease Detection',
-        'proj1.date': 'HAKI No. 000947021 (2025) dan No. 001378477 (2026) | Hibah Penelitian AI',
-        'proj1.desc': 'Next.js, TypeScript, Python, FastAPI, TensorFlow, PostgreSQL. CNN-LSTM model on BRFSS 2022 (246,022 records, 6.08% CHD prevalence) reaching 58.9% CHD recall on a held-out test set of 49,205 samples, versus ~1% for an untreated Random Forest baseline; Class Weighting outperformed SMOTE by 12.4 points. Mutual Information feature selection (37 → 15 features, −59%) gave higher recall in all 5 seeds (McNemar p<0.001) with far lower variability (CV 1.8% vs 17.5%). Registered at the UMY Directorate of Innovation.',
+        'proj1.date': 'Copyright Registration Nos. 000947021 (2025) and 001378477 (2026) | AI Research Grant',
+        'proj1.l1': 'Developed a full-stack web application for early coronary heart disease detection using a CNN-LSTM model and the BRFSS 2022 dataset (246,022 records; 6.08% CHD prevalence).',
+        'proj1.l2': 'Achieved 58.9% CHD recall on 49,205 test records, compared with approximately 1% for a Random Forest baseline without imbalance handling.',
+        'proj1.l3': 'Class Weighting outperformed SMOTE by 12.4 points. Mutual Information feature selection reduced the feature set from 37 to 15 (−59%), achieved higher recall in all five seeds (McNemar p&lt;0.001), and lowered variability (CV 1.8% vs. 17.5%).',
+        'proj1.l4': 'Registered with the UMY Directorate of Innovation and Downstreaming.',
         'proj2.title': 'Automation Testing – Oaktree ERP (Katalon Studio)',
         'proj2.date': '2026 | Personal Project',
-        'proj2.desc': 'Built 4 end-to-end test flows (Accurate OAuth token/session, Create Jobfile, Create Buying, Create Customer) and a data-driven Create Buying suite with conditional PPN, Document Code, and Tax Type handling. Implemented automatic recovery from expired Accurate tokens mid-run and a modular architecture with 3 reusable custom keywords (OaktreeLogin, Select2Input, SweetAlert); resolved Select2, SweetAlert, AJAX-loader, and fixed-top-bar obstruction issues using native Selenium and JavaScript execution.',
+        'proj2.l1': 'Built 4 end-to-end test flows: Accurate OAuth token/session, Create Jobfile, Create Buying, and Create Customer.',
+        'proj2.l2': 'Created a data-driven Create Buying suite with conditional handling for VAT, Document Code, and Tax Type.',
+        'proj2.l3': 'Implemented automatic recovery when an Accurate token expires mid-run, plus a modular architecture with 3 reusable custom keywords (OaktreeLogin, Select2Input, SweetAlert).',
+        'proj2.l4': 'Resolved Select2, SweetAlert, AJAX loader, and fixed top bar issues using native Selenium and JavaScript execution.',
         'proj3.title': 'Cybersecurity Portfolio',
         'proj3.date': '2026 | Self-Learning',
         'proj3.desc': 'Cisco Certified Support Technician (CCST) Cybersecurity.',
